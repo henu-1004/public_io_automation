@@ -1,61 +1,43 @@
 # List Engineering Automation
 
-I/O List와 Engineering Reference를 기반으로 **Termination List 작성 과정을 자동화**하기 위한 프로젝트입니다.
+I/O Engineering 데이터를 기반으로 반복적인 List Engineering 작업을 자동화하는 프로젝트입니다.
 
-현재 사람이 반복적으로 수행하는 데이터 확인, Rule 적용, Module / Channel / Terminal 매핑 작업을 분석하고 이를 Python 기반 자동화 로직으로 구현하는 것을 목표로 합니다.
+Engineering Data를 읽고 Rule을 적용하여 Module / Channel / Terminal 정보를 처리하고, 기존 형식의 Termination List를 생성·검증하는 흐름을 구현하는 것을 목표로 합니다.
+
+> 이 Repository는 Portfolio / 기술 공유를 위한 Public 버전으로, 실제 회사 프로젝트 데이터와 내부 Engineering Rule은 포함하지 않습니다. > 추후 공개가능한 범위로 프로젝트 마무리 및 정리 후 업데이트 예정
 
 ## 목표
 
-- Master I/O List 기반 Termination List 생성 자동화
-- 기존 Termination List Excel 형식 유지
-- 반복 입력 및 Reference 조회 작업 감소
+- I/O Engineering Data 처리 자동화
 - Engineering Rule과 Excel 처리 로직 분리
-- 자동 처리하기 어려운 항목은 `Manual / Warning`으로 구분
-- 생성 결과에 대한 기본적인 Validation 제공
+- Module / Channel / Terminal Mapping
+- 기존 Excel Template 기반 결과 생성
+- 자동 처리와 Manual 판단 영역 구분
+- 기본적인 Validation 제공
 
 ## 기본 흐름
 
 ```text
-Master I/O List
-        +
+I/O Data
+    +
 Reference Data
-        +
-Engineering Rule
+    +
+Rule Configuration
         ↓
-Data Parsing / Normalization
+Parsing / Normalization
         ↓
 Rule Processing
         ↓
-Module / Channel / Terminal Mapping
+Allocation / Mapping
         ↓
 Validation
         ↓
 Termination List
 ```
 
-## 현재 진행 단계
-
-현재는 기존 List Engineering 업무와 실제 데이터를 분석하면서 Rule을 정리하는 초기 개발 단계입니다.
-
-개발은 크게 다음 과정을 반복하며 진행합니다.
-
-1. **Discovery**
-   - 실제 I/O와 Termination 결과 비교
-   - 대표 Signal End-to-End 추적
-   - 필요한 데이터와 의사결정 지점 확인
-
-2. **Rule Modeling**
-   - 여러 Sample을 비교하여 Engineering Rule 정리
-   - `Confirmed / Assumed / Unknown / Manual` 구분
-
-3. **Prototype & Validation**
-   - 확인된 Rule부터 구현
-   - 기존 Termination 결과와 비교
-   - 차이가 발생하면 Rule 또는 구현을 다시 검토
-
 ## 개발 방향
 
-Excel Cell 위치에 Business Rule이 직접 묶이지 않도록 입력 데이터를 내부 데이터 형태로 변환한 뒤 처리하는 구조를 지향합니다.
+Excel Row / Column을 직접 이어 붙이는 방식보다 입력 데이터를 내부 데이터 형태로 변환한 뒤 Business Rule을 적용하고 마지막 단계에서 Excel에 출력하는 구조를 지향합니다.
 
 ```text
 Excel Data
@@ -69,33 +51,53 @@ Result
 Excel Writer
 ```
 
-처음부터 복잡한 구조를 만들기보다는 실제 업무와 데이터 흐름을 확인하면서 필요한 수준까지 확장합니다.
-
-또한 기존 Termination List 양식을 변경하지 않고, 검증된 Template에 필요한 값만 입력하는 방식을 우선합니다.
+현재는 실제 업무 자동화 과정에서 얻은 일반적인 설계 아이디어를 기반으로 기능을 정리하고 있습니다.
 
 ## 기술 스택
 
 - Python
 - openpyxl
-- pandas (데이터 비교 및 분석이 필요한 경우)
+- pandas
+
+향후 필요 시:
+
+- PySide / PyQt
+- Test Framework
+
+## 주요 개발 원칙
+
+- Rule과 Excel 처리 로직 분리
+- 확인되지 않은 값은 임의로 자동 확정하지 않음
+- Validation을 별도 단계로 처리
+- 기존 출력 Template 형식 유지
+- 필요한 수준만 추상화하고 과도한 설계를 피함
+
+## Example Data
+
+이 Repository의 예제 데이터와 Rule은 실제 프로젝트 자료가 아닌 **Synthetic / Anonymized Data**를 사용합니다.
+
+예:
+
+```text
+Real Project Data   → 포함하지 않음
+Actual Rule Mapping → 포함하지 않음
+Synthetic Example   → 포함 가능
+Generic Logic       → 포함 가능
+```
+
+실제 장비명, 프로젝트명, 고객정보, Tag 구성, Drawing, 회사 내부 Reference 및 Project-specific Rule은 공개하지 않습니다.
 
 ## 향후 검토
 
-Core Automation이 안정된 이후 필요에 따라 다음 기능을 검토합니다.
-
 - Revision / Change 비교
-- Module / Channel Allocation 관리
-- Validation 및 Regression Test 강화
-- Desktop GUI
-- Drawing 데이터 연계
-- OpenCV / OCR / Vision AI 기반 정보 추출
+- Allocation 상태 관리
+- Validation 강화
+- Regression Test
+- GUI
+- Synthetic Example 확대
 
-## Data & Security
+## Disclaimer
 
-실제 회사 Project Data, I/O List, Drawing, 고객 정보 및 Project-specific Engineering Rule은 Repository에 포함하지 않는 것을 원칙으로 합니다.
+이 Repository는 실제 산업 프로젝트의 전체 Engineering Rule을 제공하기 위한 것이 아닙니다.
 
-공개가 필요한 예제는 Synthetic / Anonymized Data를 사용합니다.
-
----
-
-> 본 프로젝트는 현재 개발 중이며, 실제 Engineering Rule과 업무 요구사항을 확인하면서 구조와 구현 방식이 변경될 수 있습니다.
+업무 과정에서 얻은 일반적인 소프트웨어 설계 및 자동화 방식만 재구성한 Portfolio용 프로젝트입니다.
