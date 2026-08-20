@@ -4,7 +4,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QDragEnterEvent, QDropEvent
-from PySide6.QtWidgets import QFrame, QLabel, QVBoxLayout
+from PySide6.QtWidgets import QFrame, QLabel, QSizePolicy, QVBoxLayout
 
 
 SUPPORTED_EXCEL_SUFFIXES = {".xlsx", ".xlsm"}
@@ -17,7 +17,9 @@ class ExcelDropArea(QFrame):
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
         self.setAcceptDrops(True)
-        self.setMinimumHeight(112)
+        # 다른 입력 영역이 추가되어도 Drag & Drop 영역이 세로로 눌리지 않게 한다.
+        self.setMinimumHeight(120)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.setObjectName("excelDropArea")
         self._label = QLabel("Drag & drop an Excel workbook here")
         self._label.setAlignment(Qt.AlignmentFlag.AlignCenter)

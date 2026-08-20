@@ -70,6 +70,7 @@ class MainWindow(QMainWindow):
 
     def _create_input_group(self) -> QGroupBox:
         group = QGroupBox("I/O List")
+        group.setMinimumHeight(190)
         layout = QVBoxLayout(group)
         self.drop_area = ExcelDropArea()
         self.drop_area.file_selected.connect(self._set_io_path)
@@ -88,6 +89,7 @@ class MainWindow(QMainWindow):
 
     def _create_spare_group(self) -> QGroupBox:
         group = QGroupBox("Example spare ratio")
+        group.setFixedHeight(72)
         layout = QHBoxLayout(group)
         layout.addWidget(QLabel("Configurable demo value (not an Engineering standard)"), 1)
         self.spare_input = QDoubleSpinBox()
@@ -99,6 +101,7 @@ class MainWindow(QMainWindow):
 
     def _create_output_group(self) -> QGroupBox:
         group = QGroupBox("Output directory")
+        group.setFixedHeight(72)
         layout = QHBoxLayout(group)
         self.output_field = QLineEdit(str(self.output_dir))
         self.output_field.setReadOnly(True)
