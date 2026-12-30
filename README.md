@@ -1,4 +1,4 @@
-# I/O Flow Automation
+# I/O Automation
 
 산업 자동제어 업무에서 I/O List를 기반으로 Module, Channel, Terminal 정보를 구성하고, 기존 Excel 형식의 Termination List 초안을 생성·검증하기 위한 Python 기반 자동화 프로젝트입니다.
 
