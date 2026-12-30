@@ -30,7 +30,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.io_path: Path | None = None
         self.output_dir = DEFAULT_OUTPUT_DIR
-        self.setWindowTitle("I/O Flow Automation")
+        self.setWindowTitle("I/O Automation")
         self.resize(760, 600)
         self.setMinimumSize(640, 520)
         self._build_ui()
@@ -42,7 +42,7 @@ class MainWindow(QMainWindow):
         root = QVBoxLayout(central)
         root.setContentsMargins(24, 20, 24, 20)
         root.setSpacing(16)
-        title = QLabel("I/O Flow Automation")
+        title = QLabel("I/O Automation")
         title.setObjectName("titleLabel")
         root.addWidget(title)
         root.addWidget(self._create_input_group())
